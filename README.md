@@ -8,51 +8,40 @@ To write a python program for creating Chat using TCP Sockets Links.
  server
 4. Send and receive the message using the send function in socket.
 ## PROGRAM
-
-##  server
+## server.py
 ```
 import socket
-s=socket.socket()
+s = socket.socket()
 s.bind(('localhost', 8000))
-s.listen(1)
+s.listen(5)
 print("Waiting for connection...")
-c, addr=s.accept()
+c, addr = s.accept()
 print("Connected to", addr)
 while True:
-    clientMessage = c.recv(1024).decode()  
-    if clientMessage.lower() == "exit":
-        print("Client disconnected")
+    ClientMessage = c.recv(1024).decode()
+    if not ClientMessage:
         break
-    print("Client >", clientMessage)
+    print("Client >", ClientMessage)
     msg = input("Server > ")
     c.send(msg.encode())
-    if msg.lower() == "exit":
-        print("Server stopped")
-        break
 c.close()
 s.close()
 ```
-## client
+## client.py
 ```
 import socket
-s=socket.socket()
+s = socket.socket()
 s.connect(('localhost', 8000))
-print("Connected to server")
 while True:
     msg = input("Client > ")
-    s.send(msg.encode())
-    if msg.lower() == "exit":
-        print("Disconnected from server")
+    if msg == "exit":
         break
-    serverReply = s.recv(1024).decode()    
-    if serverReply.lower() == "exit":
-        print("Server closed connection")
-        break 
-    print("Server >", serverReply)
+    s.send(msg.encode())
+    print("Server >", s.recv(1024).decode())
 s.close()
 ```
-## OUPUT
-<img width="1486" height="351" alt="image" src="https://github.com/user-attachments/assets/2f1af7a3-342c-4b07-a131-55ac480ab39d" />
+## OUTPUT
+<img width="1921" height="1079" alt="image" src="https://github.com/user-attachments/assets/a9a87913-d7a6-4054-9974-ddbb1afb7d78" />
 
 ## RESULT
 Thus, the python program for creating Chat using TCP Sockets Links was successfully 
